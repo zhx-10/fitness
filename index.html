@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>练</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="练">
+<meta name="theme-color" content="#0f1114">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1 id="title">打卡</h1>
+  <button id="settingsBtn" class="icon" aria-label="设置">⚙</button>
+</header>
+
+<main>
+  <section id="view-checkin" class="view">
+    <div class="card">
+      <div class="muted" id="todayLabel"></div>
+      <div class="big" id="streak">连续 0 天</div>
+      <input id="noteInput" placeholder="备注（可选）" maxlength="60">
+      <button id="checkBtn" class="primary">今天打卡</button>
+    </div>
+    <h2>最近打卡</h2>
+    <ul id="checkList" class="list"></ul>
+  </section>
+
+  <section id="view-exercise" class="view" hidden>
+    <form id="exForm" class="card">
+      <input id="exName" placeholder="动作名，如深蹲" maxlength="20" required>
+      <input id="exWeight" type="number" inputmode="decimal" step="0.5" min="0" placeholder="当前重量 kg" required>
+      <button class="primary">添加动作</button>
+    </form>
+    <ul id="exList" class="list"></ul>
+  </section>
+
+  <section id="view-diet" class="view" hidden>
+    <form id="mealForm" class="card">
+      <div class="seg" id="slotSeg"></div>
+      <input id="mealText" placeholder="吃了什么" maxlength="80" required>
+      <button class="primary">添加记录</button>
+    </form>
+    <div id="mealList"></div>
+  </section>
+</main>
+
+<nav id="tabs">
+  <button data-view="checkin" class="on"><b>✓</b>打卡</button>
+  <button data-view="exercise"><b>🏋</b>动作</button>
+  <button data-view="diet"><b>🍚</b>饮食</button>
+</nav>
+
+<div id="sheet" hidden>
+  <div class="sheet-body">
+    <h2 style="margin:0">设置 / 备份</h2>
+    <p class="muted small" id="storageInfo"></p>
+    <button id="exportBtn" class="primary wide">导出备份</button>
+    <button id="copyBtn" class="wide label">复制备份到剪贴板</button>
+    <label class="wide label">导入备份<input type="file" id="importFile" accept="application/json,.json" hidden></label>
+    <button id="wipeBtn" class="danger wide">清空全部数据</button>
+    <button id="closeSheet" class="ghost wide">关闭</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
